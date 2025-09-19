@@ -1,0 +1,32 @@
+=== app.py ===
+import streamlit as st
+import pandas as pd
+
+st.title("🏫 School Management System")
+
+menu = ["Home", "Student Result", "Teacher Hiring"]
+choice = st.sidebar.selectbox("Menu", menu)
+
+if choice == "Home":
+    st.write("Welcome to the School Management Software")
+
+elif choice == "Student Result":
+    st.subheader("Add Student Result")
+    name = st.text_input("Student Name")
+    marks = st.number_input("Marks", 0, 100)
+    grade = "Pass" if marks >= 40 else "Fail"
+    if st.button("Save Result"):
+        st.success(f"{name} result saved! Grade: {grade}")
+
+elif choice == "Teacher Hiring":
+    st.subheader("Teacher Hiring Form")
+    t_name = st.text_input("Teacher Name")
+    subject = st.text_input("Subject")
+    exp = st.number_input("Experience (years)", 0, 40)
+    if st.button("Hire Teacher"):
+        st.success(f"Teacher {t_name} hired for {subject} with {exp} years experience")
+
+
+=== requirements.txt ===
+streamlit
+pandas
